@@ -261,35 +261,64 @@ with left:
             try: os.remove(path)
             except: pass
 
-    elif mode == "Live Peripheral (Webcam)":
-        run = st.checkbox("Engage Biometric Sensor Hardware")
-        frame_window = st.image([])
-        cap = cv2.VideoCapture(0)
+    # elif mode == "Live Peripheral (Webcam)":
+    #     run = st.checkbox("Engage Biometric Sensor Hardware")
+    #     frame_window = st.image([])
+    #     cap = cv2.VideoCapture(0)
 
-        while run:
-            ret, frame = cap.read()
-            if not ret:
-                break
+    #     while run:
+    #         ret, frame = cap.read()
+    #         if not ret:
+    #             break
 
-            gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            faces = face_cascade.detectMultiScale(gray, 1.3, 5)
+    #         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    #         faces = face_cascade.detectMultiScale(gray, 1.3, 5)
 
-            for (x, y, w, h) in faces:
-                face_patch = frame[y:y+h, x:x+w]
-                inp = preprocess_face(face_patch)
-                label, conf = evaluate_frame(inp)
+    #         for (x, y, w, h) in faces:
+    #             face_patch = frame[y:y+h, x:x+w]
+    #             inp = preprocess_face(face_patch)
+    #             label, conf = evaluate_frame(inp)
 
-                # Realtime live console adjustments
-                border_color = (94, 63, 244) if label == "FAKE" else (129, 185, 16) # BGR Space mappings
-                cv2.rectangle(frame, (x, y), (x+w, y+h), border_color, 3)
-                cv2.putText(frame, f"{label} {(conf*100):.0f}%", (x, y-10), 
-                            cv2.FONT_HERSHEY_SIMPLEX, 0.7, border_color, 2)
+    #             # Realtime live console adjustments
+    #             border_color = (94, 63, 244) if label == "FAKE" else (129, 185, 16) # BGR Space mappings
+    #             cv2.rectangle(frame, (x, y), (x+w, y+h), border_color, 3)
+    #             cv2.putText(frame, f"{label} {(conf*100):.0f}%", (x, y-10), 
+    #                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, border_color, 2)
 
-            frame_window.image(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), use_container_width=True)
+    #         frame_window.image(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB), use_container_width=True)
 
-        cap.release()
+    #     cap.release()
 
-    st.markdown("</div>", unsafe_allow_html=True)
+    # st.markdown("</div>", unsafe_allow_html=True)
+
+
+elif mode == "Live Peripheral (Webcam)":
+
+    camera_image = st.camera_input("Capture image")
+
+    if camera_image is not None:
+
+        image = Image.open(camera_image).convert("RGB")
+        img = np.array(image)
+
+        st.image(image)
+
+        if st.button("EXECUTE NEURAL SCAN"):
+
+            img_bgr = cv2.cvtColor(
+                img, cv2.COLOR_RGB2BGR
+            )
+
+            gray = cv2.cvtColor(
+                img_bgr, cv2.COLOR_BGR2GRAY
+            )
+
+            faces = face_cascade.detectMultiScale(
+                gray, 1.3, 5
+            )
+
+            # Apply your existing face detection
+            # and model prediction logic here.
 
 # ================= TELEMETRY GRAPHICAL ANALYSIS =================
 with right:
