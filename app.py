@@ -292,33 +292,7 @@ with left:
     # st.markdown("</div>", unsafe_allow_html=True)
 
 
-elif mode == "Live Peripheral (Webcam)":
 
-    camera_image = st.camera_input("Capture image")
-
-    if camera_image is not None:
-
-        image = Image.open(camera_image).convert("RGB")
-        img = np.array(image)
-
-        st.image(image)
-
-        if st.button("EXECUTE NEURAL SCAN"):
-
-            img_bgr = cv2.cvtColor(
-                img, cv2.COLOR_RGB2BGR
-            )
-
-            gray = cv2.cvtColor(
-                img_bgr, cv2.COLOR_BGR2GRAY
-            )
-
-            faces = face_cascade.detectMultiScale(
-                gray, 1.3, 5
-            )
-
-            # Apply your existing face detection
-            # and model prediction logic here.
 
 # ================= TELEMETRY GRAPHICAL ANALYSIS =================
 with right:
