@@ -114,8 +114,8 @@ def load_deepfake_engine():
     return load_model("deepfake_model_v2.keras", compile=False)
 
 model = load_deepfake_engine()
-st.write("cv2 path:", getattr(cv2, "__file__", "None"))
-st.write("cv2 version:", getattr(cv2, "__version__", "Unknown"))
+# st.write("cv2 path:", getattr(cv2, "__file__", "None"))
+# st.write("cv2 version:", getattr(cv2, "__version__", "Unknown"))
 face_cascade = cv2.CascadeClassifier("haarcascade.xml")
 
 if "history" not in st.session_state:
